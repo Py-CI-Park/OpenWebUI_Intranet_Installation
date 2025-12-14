@@ -27,8 +27,8 @@
 
 1. **Python 확인**: 존재하지 않으면 종료.  
 2. **pip 업그레이드**: `pip`와 `setuptools>=70`/`wheel`을 최신화하여 Python 3.12 sdists도 빌드 가능하게 준비.  
-3. **다운로드 디렉터리 생성**: `%CD%\openwebui_packages`를 새로 만들고 기존 내용은 제거.  
-4. **패키지 다운로드**: `pip download open-webui`로 모든 의존성까지 내려받고, 추가로 `pip/setuptools/wheel`도 오프라인 용도로 저장.  
+3. **다운로드 디렉터리 생성**: 스크립트 위치 기준 `internet/openwebui_packages/`를 새로 만들고 기존 내용은 제거.  
+4. **패키지 다운로드**: `pip download open-webui`(또는 `OPENWEBUI_VERSION` 지정 시 `open-webui==<version>`)로 모든 의존성까지 내려받고, 추가로 `pip/setuptools/wheel`도 오프라인 용도로 저장.  
 5. **ZIP 번들 생성**: `openwebui_intranet_package_YYYYMMDD_HHMMSS.zip` 생성 후 경로와 크기 출력.  
 6. **다음 단계 안내**: ZIP을 폐쇄망 PC로 옮기고 `intranet` 스크립트로 설치·실행하라고 안내.
 
@@ -45,6 +45,12 @@ cd internet
 download_packages.bat
 ```
 - 완료 후 생성된 `openwebui_intranet_package_*.zip`을 폐쇄망 PC로 복사합니다.
+
+특정 버전으로 고정하려면(선택):
+```bat
+set OPENWEBUI_VERSION=0.6.0
+download_packages.bat
+```
 
 ---
 

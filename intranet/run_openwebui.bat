@@ -12,6 +12,8 @@ set "PORT=%~2"
 if "%INSTALL_PATH%"=="" set "INSTALL_PATH=C:\OpenWebUI"
 if "%PORT%"=="" if not "%OPENWEBUI_PORT%"=="" set "PORT=%OPENWEBUI_PORT%"
 if "%PORT%"=="" set "PORT=8080"
+if "%OPENWEBUI_HOST%"=="" set "OPENWEBUI_HOST=0.0.0.0"
+set "OPENWEBUI_PORT=%PORT%"
 
 set "VENV_PATH=%INSTALL_PATH%\venv"
 set "START_BAT=%INSTALL_PATH%\start_openwebui.bat"
@@ -47,8 +49,10 @@ if exist "%START_BAT%" (
 )
 
 REM Direct run fallback
-echo [INFO] Starting Open Web UI on http://0.0.0.0:%PORT% ...
-open-webui serve --host 0.0.0.0 --port %PORT%
+echo [INFO] Starting Open Web UI...
+echo [INFO] Bind: %OPENWEBUI_HOST%:%OPENWEBUI_PORT%
+echo [INFO] URL : http://localhost:%OPENWEBUI_PORT%
+open-webui serve --host %OPENWEBUI_HOST% --port %OPENWEBUI_PORT%
 if errorlevel 1 goto :_abort
 goto :_success
 

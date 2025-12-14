@@ -9,6 +9,11 @@ echo  for Intranet Installation Package Creator
 echo ===============================================
 echo(
 
+set "SCRIPT_DIR=%~dp0"
+set "DOWNLOAD_DIR=%SCRIPT_DIR%openwebui_packages"
+set "OPENWEBUI_SPEC=open-webui"
+if defined OPENWEBUI_VERSION set "OPENWEBUI_SPEC=open-webui==%OPENWEBUI_VERSION%"
+
 REM Admin rights check
 net session >nul 2>&1
 if %errorlevel%==0 (
@@ -17,8 +22,9 @@ if %errorlevel%==0 (
     echo [WARN] Not running as administrator. Some steps may be limited.
 )
 
-REM Current working directory
+REM Current working directory + script directory
 echo [INFO] Current directory: %CD%
+echo [INFO] Script directory : %SCRIPT_DIR%
 echo(
 
 REM STEP 1: Check Python
@@ -57,7 +63,6 @@ if %errorlevel% neq 0 (
 REM STEP 3: Prepare download directory
 echo(
 echo [STEP 3/5] Preparing download directory...
-set "DOWNLOAD_DIR=%CD%\openwebui_packages"
 if exist "%DOWNLOAD_DIR%" (
     echo [INFO] Removing existing download directory...
     rmdir /s /q "%DOWNLOAD_DIR%"
@@ -82,7 +87,8 @@ if %errorlevel% neq 0 (
     exit /b 1
 )
 
-python -m pip download open-webui --dest .
+echo [INFO] Target package: %OPENWEBUI_SPEC%
+python -m pip download %OPENWEBUI_SPEC% --dest .
 if %errorlevel% neq 0 (
     echo [ERROR] Failed to download open-webui and dependencies.
     cd /d "%~dp0"
@@ -100,8 +106,8 @@ REM STEP 5: Create archive
 echo(
 echo [STEP 5/5] Creating package archive...
 cd /d "%~dp0"
-set "ARCHIVE_NAME=openwebui_intranet_package_%date:~0,4%%date:~5,2%%date:~8,2%_%time:~0,2%%time:~3,2%%time:~6,2%"
-set "ARCHIVE_NAME=%ARCHIVE_NAME: =0%"
+for /f %%i in ('powershell -NoProfile -Command "Get-Date -Format yyyyMMdd_HHmmss"') do set "TS=%%i"
+set "ARCHIVE_NAME=openwebui_intranet_package_%TS%"
 powershell -Command "Compress-Archive -Path '%DOWNLOAD_DIR%\*' -DestinationPath '%ARCHIVE_NAME%.zip' -Force"
 if %errorlevel% neq 0 (
     echo [ERROR] Failed to create archive.

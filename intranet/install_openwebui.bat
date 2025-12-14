@@ -14,6 +14,7 @@ REM ---------------------------
 set "SCRIPT_DIR=%~dp0"
 set "PACKAGES_DIR="
 set "PACKAGES_ZIP="
+set "TEMP_EXTRACT_DIR="
 
 REM If argument provided and is a folder with packages, use it
 if not "%~1"=="" (
@@ -57,17 +58,17 @@ if not defined PACKAGES_DIR if exist "%SCRIPT_DIR%..\internet\openwebui_packages
 REM If not set, try to find a zip next to the repo's internet folder
 if not defined PACKAGES_ZIP (
   REM Look under repo's internet folder
-  for /f "delims=" %%Z in ('dir /b /s /a:-d "%SCRIPT_DIR%..\internet\openwebui_intranet_package_*.zip" 2^>nul') do (
+  for /f "delims=" %%Z in ('dir /b /s /a:-d /o:-d "%SCRIPT_DIR%..\internet\openwebui_intranet_package_*.zip" 2^>nul') do (
     set "PACKAGES_ZIP=%%Z"
     goto :_zip_found
   )
   REM Look in script directory
-  for /f "delims=" %%Z in ('dir /b /s /a:-d "%SCRIPT_DIR%openwebui_intranet_package_*.zip" 2^>nul') do (
+  for /f "delims=" %%Z in ('dir /b /s /a:-d /o:-d "%SCRIPT_DIR%openwebui_intranet_package_*.zip" 2^>nul') do (
     set "PACKAGES_ZIP=%%Z"
     goto :_zip_found
   )
   REM Look in current working directory
-  for /f "delims=" %%Z in ('dir /b /s /a:-d "%CD%\openwebui_intranet_package_*.zip" 2^>nul') do (
+  for /f "delims=" %%Z in ('dir /b /s /a:-d /o:-d "%CD%\openwebui_intranet_package_*.zip" 2^>nul') do (
     set "PACKAGES_ZIP=%%Z"
     goto :_zip_found
   )
@@ -92,13 +93,26 @@ if not defined PACKAGES_ZIP (
 REM If we have a zip but no folder, extract it
 if not defined PACKAGES_DIR if defined PACKAGES_ZIP (
   set "TMP_PACK_DIR=%TEMP%\openwebui_packages_%RANDOM%%RANDOM%"
+  set "TEMP_EXTRACT_DIR=%TMP_PACK_DIR%"
   echo [INFO] Extracting packages: "%PACKAGES_ZIP%"
   powershell -NoProfile -Command "Expand-Archive -Path '%PACKAGES_ZIP%' -DestinationPath '%TMP_PACK_DIR%' -Force" 1>nul 2>nul
   if errorlevel 1 (
     echo [ERROR] Failed to extract packages zip. Please extract manually.
     goto :_abort
   )
-  set "PACKAGES_DIR=%TMP_PACK_DIR%"
+
+  REM Most common: wheels at zip root. Also support a nested 'openwebui_packages' folder.
+  if exist "%TMP_PACK_DIR%\*.whl" set "PACKAGES_DIR=%TMP_PACK_DIR%"
+  if not defined PACKAGES_DIR if exist "%TMP_PACK_DIR%\*.tar.gz" set "PACKAGES_DIR=%TMP_PACK_DIR%"
+  if not defined PACKAGES_DIR if exist "%TMP_PACK_DIR%\openwebui_packages\*.whl" set "PACKAGES_DIR=%TMP_PACK_DIR%\openwebui_packages"
+  if not defined PACKAGES_DIR if exist "%TMP_PACK_DIR%\openwebui_packages\*.tar.gz" set "PACKAGES_DIR=%TMP_PACK_DIR%\openwebui_packages"
+
+  if not defined PACKAGES_DIR (
+    echo [ERROR] Extracted zip does not contain .whl/.tar.gz files.
+    echo         Please re-create the zip so it contains packages at root,
+    echo         or pass the extracted packages folder as an argument.
+    goto :_abort
+  )
 )
 
 if not defined PACKAGES_DIR (
@@ -236,10 +250,12 @@ set "START_BAT=%INSTALL_PATH%\start_openwebui.bat"
   echo setlocal EnableExtensions
   echo cd /d "%%~dp0"
   echo call "venv\Scripts\activate.bat"
-  echo set "HOST=0.0.0.0"
-  echo set "PORT=8080"
-  echo echo Starting Open Web UI on http://%%HOST%%:%%PORT%% ...
-  echo open-webui serve --host %%HOST%% --port %%PORT%%
+  echo if "%%OPENWEBUI_HOST%%"=="" set "OPENWEBUI_HOST=0.0.0.0"
+  echo if "%%OPENWEBUI_PORT%%"=="" set "OPENWEBUI_PORT=8080"
+  echo echo Starting Open Web UI...
+  echo echo   Bind: %%OPENWEBUI_HOST%%:%%OPENWEBUI_PORT%%
+  echo echo   URL : http://localhost:%%OPENWEBUI_PORT%%
+  echo open-webui serve --host %%OPENWEBUI_HOST%% --port %%OPENWEBUI_PORT%%
 ) > "%START_BAT%"
 if errorlevel 1 (
   echo [ERROR] Failed to create start script: %START_BAT%
@@ -265,6 +281,11 @@ echo.
 echo To run now:
 echo   "%START_BAT%"
 echo.
+
+REM Cleanup temporary extraction folder on success
+if defined TEMP_EXTRACT_DIR (
+  rmdir /s /q "%TEMP_EXTRACT_DIR%" >nul 2>&1
+)
 endlocal
 exit /b 0
 

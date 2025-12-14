@@ -35,4 +35,4 @@
 
 ## 개선 메모
 
-- `usage_guide.md`는 일부 한글이 깨진 상태이므로, 필요 시 UTF-8 인코딩으로 재저장하거나 루트 README 및 각 폴더 README의 최신 내용을 우선 참고하세요.
+- 이 레포의 Markdown 문서는 UTF-8 기준으로 작성되었습니다. PowerShell에서 내용이 깨져 보이면 `Get-Content -Encoding UTF8 <file>`로 확인하세요.

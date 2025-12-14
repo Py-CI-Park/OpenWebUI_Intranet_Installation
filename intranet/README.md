@@ -55,6 +55,7 @@
 2. **포트 설정**: 인자 2번째 값 또는 `OPENWEBUI_PORT`, 기본 8080.  
 3. **실행 경로**: 기본 `C:\OpenWebUI`, 없으면 `%LocalAppData%\OpenWebUI` 재시도.  
 4. **실행**: `start_openwebui.bat`가 있으면 이를 호출, 없으면 직접 `open-webui serve --host 0.0.0.0 --port <PORT>` 실행.
+   - `start_openwebui.bat`는 `OPENWEBUI_HOST`/`OPENWEBUI_PORT` 환경변수를 지원(미설정 시 host=0.0.0.0, port=8080).
 
 **브라우저 접속**: `http://localhost:<PORT>` (기본 8080)
 

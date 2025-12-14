@@ -91,6 +91,12 @@ intranet\install_openwebui.bat "D:\path\to\openwebui_packages"
 ```bat
 C:\OpenWebUI\start_openwebui.bat
 ```
+포트/호스트를 바꾸려면 환경변수를 설정 후 실행합니다.
+```bat
+set OPENWEBUI_PORT=9000
+set OPENWEBUI_HOST=0.0.0.0
+C:\OpenWebUI\start_openwebui.bat
+```
 2) 런처 사용(경로/포트 지정 가능)
 ```bat
 intranet\run_openwebui.bat [설치경로] [포트]
@@ -164,4 +170,3 @@ taskkill /PID <PID> /F
 - Open Web UI: https://openwebui.com
 - GitHub: https://github.com/open-webui/open-webui
 - 공식 문서: https://docs.openwebui.com
-
