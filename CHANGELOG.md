@@ -25,4 +25,4 @@ First release of the one-zip offline kit. Open WebUI 0.14.0, CPython 3.11 x64 (b
 
 ### Verified
 Closed-network simulation (Windows-only PATH, dead proxy) on Windows 11: install with bundled Python, `/health`, admin signup,
-Ollama model list, RAG embedding, chat, tiktoken. Details in `docs/releases/v0.14.0-r1.md`. Not verified on a real air-gapped PC.
+Ollama model list, RAG embedding, chat, tiktoken. Details in `docs/releases/v0.14.0-r1.md`. Not verified on a real air-gapped PC. Kit: 739,732,438 bytes, SHA256 `0250bc19472f21f4a9faccb2d52e8a295dcc1719dd0983a631acb67c6f58a0ae`.
