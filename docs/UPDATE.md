@@ -46,4 +46,4 @@ Confirm the default RAG embedding model is still `sentence-transformers/all-Mini
 5. Download the zip asset again and compare its SHA256.
 
 ## Known pitfalls
-See `docs/guide/OpenWebUI_Intranet_Guide.html` section "Troubleshooting for builders", and `docs/prompts/01_build_from_scratch.md`.
+See the section "새 Open WebUI 버전 반영 > 빌드 중 겪은 문제와 해결" of `docs/guide/OpenWebUI_Intranet_Guide.html`, and `docs/prompts/01_build_from_scratch.md`.

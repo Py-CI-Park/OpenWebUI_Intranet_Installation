@@ -1,5 +1,7 @@
 # Open WebUI 오프라인 설치 스크립트 개선 보고서
 
+> **Historical (pre-kit era).** Describes the scripts now in `Archive/`. The current design is documented in `README.md` and `docs/`.
+
 > **Commit 기준:** e48a38510f9fb4cc2c695972968f2c30a8f69f67  
 > **Branch:** main  
 > **범위:** Archive(Used/Try), internet, intranet 폴더 내 배치 스크립트 전반
