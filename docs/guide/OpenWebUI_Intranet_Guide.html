@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open WebUI 폐쇄망 키트 안내서</title>
+<style>
+:root{--bg:#f3f5f7;--sf:#fff;--ink:#17202a;--mu:#5b6672;--ln:#d9dfe5;--ac:#0b6e6a;--as:#dff1ef;--wn:#8a5a00;--ws:#fbf0d9;--cb:#0f1a22;--ci:#dbe7ee;
+--fb:"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;--fm:"Cascadia Mono",Consolas,"D2Coding",ui-monospace,monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#0e141a;--sf:#161e26;--ink:#e4ebf1;--mu:#9aa7b3;--ln:#2a3541;--ac:#52c2bb;--as:#123532;--wn:#f0c36a;--ws:#33290f;--cb:#0a1015;--ci:#d4e2ea}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 var(--fb)}
+.wrap{max-width:880px;margin:0 auto;padding:24px 16px 64px}
+.kicker{color:var(--ac);font-weight:700;font-size:13px}
+h1{margin:6px 0 10px;font-size:29px;line-height:1.25}h2{font-size:21px;margin:0 0 14px}h3{font-size:16px;margin:22px 0 8px}
+p{margin:0 0 12px;max-width:72ch}.lead{color:var(--mu)}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;padding:10px 0;margin:18px 0 0;background:var(--bg);border-bottom:1px solid var(--ln)}
+nav a{color:var(--ink);text-decoration:none;font-size:13px;padding:4px 10px;border:1px solid var(--ln);border-radius:999px;background:var(--sf)}
+nav a:hover{border-color:var(--ac);color:var(--ac)}
+section{margin-top:40px;scroll-margin-top:64px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:22px}
+.fact{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:12px 14px}.fact b{display:block;font-size:12px;color:var(--mu)}.fact span{font-weight:600;overflow-wrap:anywhere}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0 0 12px;display:grid;gap:10px}
+ol.steps li{counter-increment:s;position:relative;background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:12px 14px 12px 52px}
+ol.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--ac);color:var(--sf);display:grid;place-items:center;font-weight:700;font-size:13px}
+.ts{overflow-x:auto;border:1px solid var(--ln);border-radius:10px;background:var(--sf);margin-bottom:14px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--ln);vertical-align:top}
+th{font-size:12px;color:var(--mu);background:var(--bg);white-space:nowrap}tr:last-child td{border-bottom:0}
+code,pre{font-family:var(--fm);font-size:13px}code{background:var(--as);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{margin:0 0 14px;padding:14px 16px;background:var(--cb);color:var(--ci);border-radius:10px;overflow:auto;line-height:1.55}pre code{background:none;padding:0;color:inherit}
+.caution{border-radius:10px;padding:12px 14px;margin:0 0 14px;max-width:72ch;background:var(--ws)}.caution b{color:var(--wn)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--as);color:var(--ac)}.pill.w{background:var(--ws);color:var(--wn)}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--ln);color:var(--mu);font-size:13px}
+@media(max-width:520px){h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">v0.14.0-r1 · 2026-12-17</div>
+  <h1>Open WebUI 폐쇄망 키트 안내서</h1>
+  <p class="lead">인터넷이 없는 Windows PC에서 zip 하나와 배치 파일만으로 Open WebUI를 설치하고 실행합니다. 이 문서는 인터넷이 필요 없으며 릴리스와 함께 폐쇄망으로 반입할 수 있습니다.</p>
+  <div class="facts">
+    <div class="fact"><b>Open WebUI</b><span>0.14.0 (PyPI 최신)</span></div>
+    <div class="fact"><b>대상</b><span>Windows 10/11 x64</span></div>
+    <div class="fact"><b>Python</b><span>3.11 x64, 키트에 포함</span></div>
+    <div class="fact"><b>용량</b><span>zip 약 705 MiB, 설치 후 약 3.3 GB (여유 5 GB 이상 권장)</span></div>
+  </div>
+  <nav aria-label="목차"><a href="#install">설치·실행</a><a href="#package">구성</a><a href="#data">데이터·DB</a><a href="#bat">배치 파일</a><a href="#upgrade">업그레이드</a><a href="#repo">저장소·버전</a><a href="#maint">새 버전 반영</a><a href="#check">검증과 한계</a></nav>
+</header>
+
+<section id="install">
+  <h2>폐쇄망에서 설치하고 실행하기</h2>
+  <ol class="steps">
+    <li><b>키트 반입.</b> GitHub Releases에서 받은 <code>OpenWebUI_Intranet_0.14.0_py311_win64.zip</code>과 <code>.sha256</code>을 USB 등으로 폐쇄망 PC에 옮기고 해시를 비교합니다.</li>
+    <li><b>압축 해제.</b> 한글과 공백이 없는 <b>짧은 경로</b>에 풉니다. 예: <code>D:\OpenWebUI</code>. 이 폴더가 설치 위치이며 설치 후 옮기면 안 됩니다.</li>
+    <li><b>설치와 실행.</b> <code>install_and_run.bat</code>을 더블클릭합니다. 가상환경 생성, 오프라인 설치, 서버 시작까지 자동이며 수 분 걸립니다.</li>
+    <li><b>접속.</b> 브라우저에서 <code>http://localhost:8080</code>. <b>처음 가입한 계정이 관리자</b>가 됩니다.</li>
+    <li><b>다음부터.</b> <code>run_openwebui.bat</code>만 실행합니다. 중지는 실행 창에서 <code>Ctrl+C</code>.</li>
+  </ol>
+<pre><code># 해시 확인 (PowerShell)
+Get-FileHash .\OpenWebUI_Intranet_0.14.0_py311_win64.zip -Algorithm SHA256
+# 기대값
+0250bc19472f21f4a9faccb2d52e8a295dcc1719dd0983a631acb67c6f58a0ae</code></pre>
+  <div class="caution"><b>Ollama는 키트에 없습니다.</b> 채팅하려면 폐쇄망 PC에 Ollama와 모델 파일을 따로 반입하세요. Ollama가 떠 있으면 자동 연결되고, 설치만 돼 있으면 <code>run_openwebui.bat</code>이 시작합니다.</div>
+  <h3>같은 망의 다른 PC에 공개하기</h3>
+  <p>기본은 이 PC만 접속 가능한 <code>127.0.0.1</code>입니다. 공개하려면 관리자 계정을 먼저 만든 뒤 지정합니다. 다른 PC에서 접속하려면 방화벽에서 TCP 8080 허용이 필요합니다(설치 때 <code>OPENWEBUI_OPEN_FIREWALL=1</code> + 관리자 권한).</p>
+<pre><code>set OPENWEBUI_HOST=0.0.0.0
+run_openwebui.bat</code></pre>
+</section>
+
+<section id="package">
+  <h2>패키지 구성</h2>
+<pre><code>OpenWebUI_Intranet_0.14.0_py311_win64\
+  install_and_run.bat      설치(최초 1회) + 실행
+  install_openwebui.bat    설치만
+  run_openwebui.bat        실행만
+  README.md  VERSION.txt   버전 정보 (0.14.0 / cp311)
+  python\                  독립 실행형 Python 3.11 x64
+  packages\                open-webui + 의존성 휠 (win_amd64/cp311, 소스 배포본 없음)
+  models\                  RAG 임베딩 모델(all-MiniLM-L6-v2), tiktoken 캐시
+  venv\  data\  install.log   (설치/실행 후 생성)</code></pre>
+  <p>실행할 때 <code>OFFLINE_MODE</code>, <code>HF_HUB_OFFLINE</code>, 버전 확인 끄기, 텔레메트리 끄기가 자동 적용되어 외부로 요청이 나가지 않습니다. 로컬 주소는 프록시에서 제외합니다.</p>
+</section>
+
+<section id="data">
+  <h2>데이터와 DB 관리</h2>
+  <p>모든 사용자 데이터는 설치 폴더 아래 <code>data\</code> 한 곳입니다. 프로그램(키트, <code>venv\</code>)과 분리되어 있어 <code>data\</code>만 보존하면 언제든 다시 설치할 수 있습니다.</p>
+  <div class="ts"><table><thead><tr><th>경로</th><th>내용</th></tr></thead><tbody>
+    <tr><td><code>data\webui.db</code></td><td>SQLite DB(계정, 채팅 기록, 설정). 옆의 <code>-wal</code>, <code>-shm</code> 파일도 같은 DB입니다.</td></tr>
+    <tr><td><code>data\uploads\</code></td><td>사용자가 올린 파일</td></tr>
+    <tr><td><code>data\vector_db\</code></td><td>문서 검색(RAG) 벡터 DB</td></tr>
+    <tr><td><code>data\cache\</code></td><td>캐시(지워도 재생성)</td></tr>
+    <tr><td><code>data\.webui_secret_key</code></td><td>세션 서명 키. 같이 백업하세요.</td></tr>
+  </tbody></table></div>
+  <h3>백업·복원·초기화</h3>
+<pre><code>:: 1) 실행 창에서 Ctrl+C 로 서버 중지  2) 설치 폴더에서
+robocopy data D:\backup\openwebui_data_20261217 /E</code></pre>
+  <ul>
+    <li><b>복원:</b> 서버를 멈추고 <code>data\</code>를 백업본으로 바꾼 뒤 <code>run_openwebui.bat</code>.</li>
+    <li><b>초기화:</b> 서버를 멈추고 <code>data\</code>를 지우면 처음 상태가 됩니다(되돌릴 수 없으니 먼저 백업).</li>
+    <li><b>폴더를 옮겼을 때:</b> <code>venv\</code>만 지우고 <code>install_and_run.bat</code>을 다시 실행. <code>data\</code>는 유지됩니다.</li>
+  </ul>
+</section>
+
+<section id="bat">
+  <h2>배치 파일과 환경변수</h2>
+  <div class="ts"><table><thead><tr><th>변수</th><th>기본값</th><th>설명</th></tr></thead><tbody>
+    <tr><td><code>OPENWEBUI_HOST</code></td><td>127.0.0.1</td><td>공개하려면 0.0.0.0</td></tr>
+    <tr><td><code>OPENWEBUI_PORT</code></td><td>8080</td><td>접속 포트 (<code>run_openwebui.bat 8081</code>도 가능)</td></tr>
+    <tr><td><code>OPENWEBUI_INSTALL_DIR</code></td><td>압축 푼 폴더</td><td>venv와 data 위치</td></tr>
+    <tr><td><code>OPENWEBUI_PYTHON</code></td><td>자동</td><td>번들 대신 쓸 python.exe</td></tr>
+    <tr><td><code>OPENWEBUI_OPEN_FIREWALL</code></td><td>꺼짐</td><td>1이면 설치 때 8080 방화벽 규칙 추가(관리자)</td></tr>
+    <tr><td><code>OPENWEBUI_NO_BROWSER</code> / <code>NO_OLLAMA</code> / <code>NOPAUSE</code></td><td>꺼짐</td><td>1이면 브라우저 열기 / Ollama 시작 / 종료 대기 끔</td></tr>
+  </tbody></table></div>
+  <ul>
+    <li>배치 파일의 원본은 저장소의 <code>intranet\</code>입니다. 폐쇄망에서 직접 고치지 말고 저장소에서 고쳐 새 키트를 받으세요.</li>
+    <li>메시지는 ASCII 영어, 줄바꿈은 CRLF입니다(한글·LF는 cmd에서 깨집니다).</li>
+  </ul>
+</section>
+
+<section id="upgrade">
+  <h2>폐쇄망에서 업그레이드</h2>
+  <ol class="steps">
+    <li>인터넷 PC에서 새 릴리스의 zip, <code>.sha256</code>, 안내서를 받아 폐쇄망으로 반입하고 해시를 확인합니다.</li>
+    <li>서버를 멈추고 <code>data\</code>를 백업합니다.</li>
+    <li>새 zip을 <b>새 폴더</b>에 풀고 백업한 <code>data\</code>를 그 폴더에 복사합니다.</li>
+    <li><code>install_and_run.bat</code> 실행. DB 마이그레이션은 시작할 때 Open WebUI가 자동 수행합니다.</li>
+  </ol>
+  <div class="caution"><b>업그레이드 절차는 실제 운영 데이터로 시험하지 않았습니다.</b> 운영 데이터에 적용하기 전에 복사본으로 먼저 확인하세요.</div>
+</section>
+
+<section id="repo">
+  <h2>저장소, 브랜치, 태그</h2>
+  <div class="ts"><table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody>
+    <tr><td>저장소</td><td>github.com/Py-CI-Park/OpenWebUI_Intranet_Installation</td></tr>
+    <tr><td><code>main</code></td><td>최신 릴리스 상태</td></tr>
+    <tr><td><code>update/&lt;버전&gt;-r&lt;N&gt;</code></td><td>새 Open WebUI 반영 또는 스크립트 수정 작업 브랜치(시험 후 main에 병합)</td></tr>
+    <tr><td>태그 <code>v&lt;Open WebUI 버전&gt;-r&lt;N&gt;</code></td><td>릴리스. 스크립트·문서만 바뀌면 r+1, Open WebUI 버전이 바뀌면 r1</td></tr>
+    <tr><td><code>legacy-2025-12</code></td><td>키트 이전 방식(온라인 설치 스크립트) 스냅샷</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="maint">
+  <h2>새 Open WebUI 버전 반영 (인터넷 PC, 관리자용)</h2>
+<pre><code>git switch main
+git switch -c update/&lt;버전&gt;-r1
+set OPENWEBUI_KIT_OUT=E:\Temp\...\out        :: 선택. 약 8 GB 여유가 있는 드라이브
+internet\download_packages.bat &lt;버전&gt; 311     :: 키트 zip + sha256 생성
+:: tools\closed_net_test.bat, tools\smoke_test.py, tools\check_tiktoken.py 로 7개 통과 기준 확인
+:: CHANGELOG, docs\releases\v&lt;버전&gt;-r1.md 작성 -&gt; main 병합 -&gt; 태그 -&gt; push
+gh release create v&lt;버전&gt;-r1 &lt;zip&gt; &lt;zip&gt;.sha256 docs\guide\OpenWebUI_Intranet_Guide.html --title v&lt;버전&gt;-r1 --notes-file docs\releases\v&lt;버전&gt;-r1.md</code></pre>
+  <p>전체 절차는 <code>docs/UPDATE.md</code>, Claude Code에 그대로 맡기는 프롬프트는 <code>docs/prompts/02_update_upstream.md</code>에 있습니다.</p>
+  <h3>빌드 중 겪은 문제와 해결</h3>
+  <div class="ts"><table><thead><tr><th>증상</th><th>원인과 해결</th></tr></thead><tbody>
+    <tr><td>빌드 PC의 Python이 32비트이거나 3.13</td><td><code>pip download --platform win_amd64 --python-version 3.11 --abi cp311 --only-binary=:all:</code>이라 어느 Python이든 됩니다.</td></tr>
+    <tr><td>uv가 x86 Python을 받음</td><td><code>cpython-3.11-windows-x86_64-none</code>처럼 x86_64를 명시.</td></tr>
+    <tr><td>hf-xet 휠이 win32에 없음</td><td>huggingface_hub를 <code>--no-deps</code>로 설치하고 순수 파이썬 의존성만 따로 설치(빌더에 반영됨).</td></tr>
+    <tr><td>사내 TLS 검사로 인증서 오류</td><td><code>truststore.inject_into_ssl()</code>(빌더에 반영됨).</td></tr>
+    <tr><td>zip 2GB / zip64 문제</td><td><code>Compress-Archive</code> 대신 <code>tar -a -c -f</code> 사용(빌더에 반영됨).</td></tr>
+    <tr><td>Git Bash에서 <code>cmd //c x.bat</code>이 '배치 파일이 아닙니다'</td><td>PowerShell <code>Start-Process</code>로 전체 경로를 주고 실행.</td></tr>
+    <tr><td>bash PATH를 줄이면 grep·sleep이 사라짐</td><td>PATH를 줄이는 래퍼 bat(<code>tools\closed_net_test.bat</code>)를 쓰세요.</td></tr>
+    <tr><td>bat 줄바꿈이 LF가 됨</td><td><code>.gitattributes</code>의 <code>*.bat -text</code>로 저장소에서도 CRLF 유지.</td></tr>
+    <tr><td><code>gh auth status</code>가 로그인 안 됨</td><td><code>gh auth login --hostname github.com --git-protocol https --web</code>을 사용자가 직접 완료.</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="check">
+  <h2>검증 결과와 한계</h2>
+  <h3>확인한 것 <span class="pill">통과</span></h3>
+  <p>Python이 없는 PATH와 차단한 프록시에서, 새로 푼 키트의 <code>install_and_run.bat</code> 하나로 아래를 확인했습니다(결과 상세는 릴리스 노트).</p>
+  <ul><li>번들 Python으로 venv 생성과 오프라인 설치</li><li><code>/health</code> 정상, 관리자 가입</li><li>Ollama 모델 목록 표시, 채팅 응답</li><li>문서 임베딩(RAG)과 tiktoken 캐시가 인터넷 없이 동작</li></ul>
+  <h3>한계 <span class="pill w">주의</span></h3>
+  <ul>
+    <li>실제 망분리 PC가 아니라 프록시 차단으로 흉내낸 환경에서 시험했습니다. 첫 반입 때 한 번 확인하세요.</li>
+    <li>Whisper 음성 인식 모델은 포함하지 않아 음성 입력은 폐쇄망에서 동작하지 않습니다.</li>
+    <li>번들 Python은 3.11만 시험했습니다(3.12는 <code>download_packages.bat &lt;버전&gt; 312</code>로 만들 수 있으나 미시험).</li>
+    <li>보안 소프트웨어가 <code>.bat .zip .json .md</code>를 지운 사례가 있었습니다. 설치 폴더를 예외로 등록하세요.</li>
+  </ul>
+</section>
+
+<footer><p>키트 SHA256 <code>0250bc19472f21f4a9faccb2d52e8a295dcc1719dd0983a631acb67c6f58a0ae</code> · 739,732,438 bytes · 변경 이력은 저장소의 <code>CHANGELOG.md</code></p></footer>
+</div>
+</body>
+</html>

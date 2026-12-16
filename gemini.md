@@ -1,11 +1,9 @@
 # Gemini Project Context
 
-This project is designed to facilitate the installation of OpenWebUI in an intranet environment.
+Offline (closed-network) kit for Open WebUI on Windows. See `Claude.md` for the design and editing rules, `README.md` for usage.
 
-## File Structure
-
-- **`internet/download_packages.bat`**: This script is intended to be run on a machine with internet access to download all necessary packages for the OpenWebUI installation.
-- **`intranet/install_openwebui.bat`**: This script is used on an intranet machine (without internet access) to install OpenWebUI using the packages downloaded by the `download_packages.bat` script.
-- **`intranet/run_openwebui.bat`**: This script runs the installed OpenWebUI application.
-- **`docs/`**: Contains documentation for the project.
-- **`Claude.md` / `README.md`**: General documentation files.
+- `internet/download_packages.bat` - builds the kit zip (internet PC)
+- `intranet/*.bat` - install / run / install_and_run, copied into the kit (source of truth)
+- `tools/` - closed-network simulation and smoke tests
+- `docs/` - versioning, update runbook, prompts, guide, release notes
+- `Archive/` - older approaches
