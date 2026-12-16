@@ -88,8 +88,10 @@ if "%SKIP_MODELS%"=="1" (
     "!HFV!\Scripts\python.exe" -m pip install -q --no-deps huggingface_hub --disable-pip-version-check
     "!HFV!\Scripts\python.exe" -m pip install -q --only-binary=:all: click truststore httpx httpx2 filelock fsspec packaging pyyaml tqdm typing_extensions --disable-pip-version-check
   )
-  "!HFV!\Scripts\python.exe" -c "import truststore;truststore.inject_into_ssl();from huggingface_hub import snapshot_download as s;s('sentence-transformers/all-MiniLM-L6-v2',cache_dir=r'%STAGE%\models',allow_patterns=['*.json','*.txt','*.md','model.safetensors','1_Pooling/*'])"
+  "!HFV!\Scripts\python.exe" -c "import truststore;truststore.inject_into_ssl();from huggingface_hub import snapshot_download as s;s('sentence-transformers/all-MiniLM-L6-v2',cache_dir=r'%STAGE%\models',allow_patterns=['*.json','*.txt','*.md','model.safetensors','1_Pooling/*']);import shutil;shutil.rmtree(r'%STAGE%\models\models--sentence-transformers--all-MiniLM-L6-v2\trees',ignore_errors=True)"
   if errorlevel 1 echo [WARN] Model download failed. Document upload/RAG will not work offline.
+  REM NOTE: the trees folder (hub tree manifest) is removed on purpose. huggingface_hub 1.x compares it with the snapshot
+  REM       and rejects a partial download as incomplete when OFFLINE_MODE is on.
   "!HFV!\Scripts\python.exe" -c "import truststore,hashlib,os,urllib.request as u;truststore.inject_into_ssl();url='https://openaipublic.blob.core.windows.net/encodings/cl100k_base.tiktoken';d=r'%STAGE%\models\tiktoken';os.makedirs(d,exist_ok=True);open(os.path.join(d,hashlib.sha1(url.encode()).hexdigest()),'wb').write(u.urlopen(url,timeout=120).read())"
   if errorlevel 1 echo [WARN] tiktoken cl100k_base download failed. Token-based text splitter will not work offline.
 )
