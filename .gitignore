@@ -74,3 +74,18 @@ tmp/
 temp/
 .tmp/
 
+
+# --- Kit build outputs / local test state (added for kit workflow) ---
+internet/release/
+release/
+_hfvenv/
+_uvvenv/
+_uvbin/
+data/
+venv/
+models/
+packages/
+python/
+.install_dir
+install.log
+!tools/

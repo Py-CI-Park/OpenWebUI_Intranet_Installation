@@ -1,0 +1,3 @@
+# Batch files must stay CRLF inside the repository blobs (source zips and downloads go to cmd.exe as-is).
+*.bat -text
+*.cmd -text
